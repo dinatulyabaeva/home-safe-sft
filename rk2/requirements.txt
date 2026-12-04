@@ -1,0 +1,15 @@
+# Python 3.11 or 3.12. In the Colab venv first install the matching CUDA wheel:
+# python -m pip install torch==2.6.0 --index-url https://download.pytorch.org/whl/cu124
+torch==2.6.0
+transformers==4.49.0
+trl==0.15.2
+peft==0.15.2
+bitsandbytes==0.45.5
+accelerate==1.4.0
+datasets==3.3.2
+huggingface-hub==0.29.3
+safetensors==0.5.3
+numpy==1.26.4
+pyarrow==19.0.1
+matplotlib==3.10.1
+reportlab==4.3.1

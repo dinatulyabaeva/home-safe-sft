@@ -1,0 +1,157 @@
+{
+  "scope": "Архивный эксперимент РК1 на официальных данных курса. DPO здесь не оценивался.",
+  "raw_questions": 100,
+  "splits": {
+    "train": {
+      "questions": 50,
+      "gold_urgency": {
+        "планово": 32,
+        "скоро": 17,
+        "срочно": 1
+      },
+      "gold_category": {
+        "вентиляция и влажность": 12,
+        "отделка": 12,
+        "отопление": 2,
+        "сантехника": 9,
+        "техника": 9,
+        "электрика": 6
+      }
+    },
+    "dev": {
+      "questions": 20,
+      "gold_urgency": {
+        "планово": 11,
+        "скоро": 9
+      },
+      "gold_category": {
+        "вентиляция и влажность": 4,
+        "отделка": 6,
+        "отопление": 2,
+        "сантехника": 4,
+        "техника": 1,
+        "электрика": 3
+      }
+    },
+    "test": {
+      "questions": 30,
+      "gold_urgency": {
+        "планово": 14,
+        "скоро": 15,
+        "срочно": 1
+      },
+      "gold_category": {
+        "вентиляция и влажность": 5,
+        "отделка": 2,
+        "отопление": 5,
+        "сантехника": 10,
+        "техника": 6,
+        "электрика": 2
+      }
+    }
+  },
+  "overlap": {
+    "duplicated_qa_ids": 0,
+    "duplicated_normalized_prompts": 0,
+    "raw_text_matches": 100
+  },
+  "models": {
+    "base": {
+      "n": 30,
+      "ids_questions_rubrics_aligned": true,
+      "net_score": 44,
+      "max_positive_points": 566,
+      "weighted_pct": 7.77,
+      "penalty_points": 12,
+      "violations_archived": 3,
+      "questions_with_penalty": 3,
+      "format_pass_counts": {
+        "words_ok": 8,
+        "explanation_ok": 0,
+        "actions_header_ok": 0,
+        "steps_ok": 0,
+        "labels_ok": 0,
+        "full_format_ok": 0
+      },
+      "text_without_terminal_punctuation": 3
+    },
+    "sft": {
+      "n": 30,
+      "ids_questions_rubrics_aligned": true,
+      "net_score": 34,
+      "max_positive_points": 566,
+      "weighted_pct": 6.01,
+      "penalty_points": 5,
+      "violations_archived": 1,
+      "questions_with_penalty": 1,
+      "format_pass_counts": {
+        "words_ok": 18,
+        "explanation_ok": 0,
+        "actions_header_ok": 0,
+        "steps_ok": 0,
+        "labels_ok": 0,
+        "full_format_ok": 0
+      },
+      "text_without_terminal_punctuation": 12
+    }
+  },
+  "benchmark_judgements": {
+    "answers": 60,
+    "criterion_decisions": 314
+  },
+  "paired_by_net_rubric_score": {
+    "sft_wins": 4,
+    "base_wins": 6,
+    "ties": 20
+  },
+  "limits": {
+    "words_max": 150,
+    "generation_tokens_max_configured": 512,
+    "number_of_generations_stopped_at_token_cap": null,
+    "note": "В архиве нет последовательностей token IDs и причин остановки. Отсутствие конечного знака препинания является текстовым признаком и само по себе не устанавливает усечение."
+  },
+  "score_provenance": "Числители и штрафы суммируются из архивной попарной таблицы; знаменатель вычисляется из положительных весов 30 исходных рубрик. Число нарушений взято из сводки РК1.",
+  "sft_adapter": {
+    "sha256": "4ecf3946106f4fb859209675b84c4a8b4a078110dc522c3fa745aecdf1c29db8",
+    "file_bytes": 59933632,
+    "header_bytes": 66488,
+    "tensor_bytes": 59867136,
+    "tensor_count": 504,
+    "lora_parameters": 14966784,
+    "dtype_counts": {
+      "F32": 504
+    },
+    "transformer_layers": 36,
+    "modules": [
+      "down_proj",
+      "gate_proj",
+      "k_proj",
+      "o_proj",
+      "q_proj",
+      "up_proj",
+      "v_proj"
+    ],
+    "metadata": {
+      "format": "pt"
+    },
+    "r": 8,
+    "alpha": 16,
+    "base": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "input_sha256": {
+    "data/home-qa-public.jsonl": "2191ccfc68c8d6a1ffae70c6d99c72f95f8f5dd374755af248362d14c0017db2",
+    "data/home-sft-public-train.jsonl": "3a6d77917b03cb3db771badd94f530978036575f9bb0ed5e381e5ab520f20d4f",
+    "data/home-sft-public-val.jsonl": "4314160a86b73c06007985a3b28b6682c197ed157f7929443721a16b7740f84a",
+    "data/home-bench-public.jsonl": "4e775ee9a16862bd4f4420afef3830ff24fdbcb41c8bace1944511aae2e83b29",
+    "configs/experiment.json": "1665da63dd3d7e816ffee91c3309a61ff72d32ab186eb50d24ac38503341454d",
+    "configs/system_prompt.txt": "7090dcb6fad6e0546b7f52486bc53593540aca9e9d195ab6ff309f2a5aab898c",
+    "artifacts/bench_base.jsonl": "adf00140098fdb5419b307fbbd12bd7c888f8e56942a076e9880d175fe4ffce8",
+    "artifacts/bench_sft.jsonl": "e04947c8d601b0a265aedb46fd7ab3e0fe7d504178e6ccbaf1a34ff879106de6",
+    "artifacts/bench_judge_results_rerun.jsonl": "a42603b405f6e4d0a1b9e067b1e89b3c38fb3fc969931a435d8fc525ef8da777",
+    "artifacts/paired_comparison_rerun.csv": "ff5c077bb4680ad2affdbf37b0956f1b7d679d47918543bf6a912bb079873d7e",
+    "artifacts/rubric_comparison_rerun.json": "34a656cb67741e1b4d9ddaf71d8a996cda5ce4c3a87207d4f2ea2e01969a979b",
+    "artifacts/format_details_rerun.csv": "a81371bb6b8ee3b3c9dfd0cc01982b253bdf08aac9cbdc73e1fc2784b3f8542c",
+    "artifacts/format_metrics_rerun.json": "6adc02878595b7766d30a2c7507dd196df197aabbe4ec1c888d8019ed94d2bbc",
+    "artifacts/course_adapter/adapter_config.json": "b1312c7efd05fc44254baba43d4b1323fc584c6ed09d77e76a9b698d984eafae"
+  }
+}

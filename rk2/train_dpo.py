@@ -10,6 +10,7 @@ import shutil
 from importlib.metadata import version
 from pathlib import Path
 
+from trial_recovery import recover_trial
 from rk2_common import (
     BASE_MODEL, BASE_REVISION, data_hash, file_hash, load_sources, read_jsonl,
     render_prompt, write_atomic, write_json, write_jsonl,
@@ -182,7 +183,7 @@ def train(rk1, run, seed):
         "source_sha256": {n: file_hash(adapter / n) for n in ("adapter_config.json", WEIGHTS)},
         "preference_sha256": {s: file_hash(run / f"preference_{s}.jsonl") for s in data},
         "system_prompt_sha256": file_hash(rk1 / "configs/system_prompt.txt"),
-        "code_sha256": {n: file_hash(Path(__file__).with_name(n)) for n in ("train_dpo.py", "rk2_common.py")},
+        "code_sha256": {n: file_hash(Path(__file__).with_name(n)) for n in ("train_dpo.py", "rk2_common.py", "trial_recovery.py")},
         "eligibility": eligibility, "max_length": MAX_LENGTH, "microbatch": 1, "accumulation": min(4, len(data["train"])),
         "quantization": "NF4, double quantization, FP16 compute", "reference": "fixed initial SFT adapter",
         "optimizer": "adamw_torch", "schedule": "constant", "loss_type": "sigmoid", "selection_rule": RULE,
@@ -195,15 +196,9 @@ def train(rk1, run, seed):
     rows = []
     for name, beta, lr in TRIALS:
         directory = run / "trials" / name
-        directory.mkdir(parents=True, exist_ok=True)
         finished = directory / "complete.json"
-        if finished.exists():
-            receipt = json.loads(finished.read_text())
-            saved = directory / "adapter"
-            if (receipt["signature"] != signature or file_hash(saved / WEIGHTS) != receipt["sha256"]
-                    or file_hash(saved / "adapter_config.json") != receipt["config_sha256"]
-                    or file_hash(directory / "history.jsonl") != receipt["history_sha256"]):
-                raise ValueError(f"Completed trial failed its integrity check: {name}")
+        receipt = recover_trial(run, directory, signature)
+        if receipt is not None:
             row = receipt["row"]
         else:
             set_seed(seed)

@@ -3,13 +3,14 @@ import argparse
 import csv
 import json
 import math
+import os
 import re
 from collections import Counter
 from pathlib import Path
 from xml.sax.saxutils import escape
 
-import matplotlib
-matplotlib.use('Agg')
+# Colab's kernel can pass an inline backend that is unavailable in the report environment.
+os.environ["MPLBACKEND"] = "Agg"
 import matplotlib.pyplot as plt
 from matplotlib import font_manager
 from reportlab.lib import colors

@@ -143,7 +143,8 @@ def stage(code, run, script, *arguments):
         line = f"\n[{datetime.now(timezone.utc).isoformat()}] {' '.join(command[2:])}\n"
         print(line, end="", flush=True)
         log.write(line)
-        with subprocess.Popen(command, cwd=code, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+        with subprocess.Popen(command, cwd=code, env={**os.environ, "MPLBACKEND": "Agg"} if script == "report.py" else None,
+                stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                 text=True, encoding="utf-8", errors="replace", bufsize=1) as process:
             for line in process.stdout:
                 log.write(line)
